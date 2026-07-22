@@ -1,51 +1,18 @@
-
-.vscode/
+# Hugo build output (rebuilt by CI on every push)
 public/
 resources/
-*.log
-node_modules
-package-lock.json
-package.json
-*.sh
-.DS_Store
+.hugo_build.lock
+
 # Logs
-logs
+*.log
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
-report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-
-# node-waf configuration
-.lock-wscript
-
-# Microbundle cache
-.rpt2_cache/
-.rts2_cache_cjs/
-.rts2_cache_es/
-.rts2_cache_umd/
-
-# Output of 'npm pack'
-*.tgz
-
-# dotenv environment variables file
-.env
-.env.test
-
-.cache/
-public/
-
-# OS generated files
+# OS junk
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-.idea
-.Ulysses-Group.plist
-.Ulysses-Settings.plist
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Env/secrets
+.env
