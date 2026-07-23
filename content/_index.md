@@ -1,3 +1,3 @@
 ---
-description: I provide knowledge about Information Security, Virtualization, Malware, Linux, DFIR
+description: Practical Information Security blog; incident response, compliance frameworks, GRC, and hands-on technical walkthroughs.
 ---

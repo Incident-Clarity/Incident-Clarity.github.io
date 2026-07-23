@@ -1,6 +1,6 @@
 # [Incident Clarity](https://incidentclarity.qzz.io/)
 
-Welcome to Incident Clarity, an InfoSec blog built with Hugo and powered by a passion for cybersecurity, Linux, and open-source technology. Our mission is to share well-researched insights, tutorials, and best practices in information security.
+Welcome to Incident Clarity, an InfoSec blog built with Hugo and powered by a passion for cybersecurity, Linux, and open-source technology. The mission is to share well-researched insights, tutorials, and best practices in information security.
 
 ## What You'll Find Here
 - In-depth articles on cybersecurity trends and incident response techniques.
