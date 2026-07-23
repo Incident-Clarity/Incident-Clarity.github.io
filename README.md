@@ -9,7 +9,7 @@ Welcome to Incident Clarity, an InfoSec blog built with Hugo and powered by a pa
 - Inspiring stories and lessons learned from the world of Infosec.
 
 ## About Me
-I'm Aayan—a cybersecurity enthusiast and Linux aficionado—constantly exploring the evolving world of technology and security. Follow along for expert insights and real-world experiences.
+I'm Aayan, a cybersecurity enthusiast and Linux aficionado—constantly exploring the evolving world of technology and security. Follow along for expert insights and real-world experiences.
 
 ## Explore More
 - [My PGP Key](https://incidentclarity.qzz.io/pgp/keys/aayan-publickey.asc)
