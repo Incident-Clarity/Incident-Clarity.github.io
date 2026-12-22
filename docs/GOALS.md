@@ -16,6 +16,10 @@ Site improvements to work through. This file is intentionally committed to the r
 
 ## This month
 
+- [ ] **Set up the GitHub organization overview** for Incident Clarity. Add the
+      website link and a short description to the organization profile, create a
+      public profile README in `Incident-Clarity/.github` at `profile/README.md`,
+      and pin the website repository. Verify the overview while signed out.
 - [ ] **Google Search Console** — add property for `incidentclarity.dpdns.org`
       (the existing `google3347f7a8f2635142.html` verification file covers it),
       then submit `https://incidentclarity.dpdns.org/sitemap.xml` after the CI rebuild.
