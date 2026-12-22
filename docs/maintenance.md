@@ -29,7 +29,7 @@ Your stuff (never deleted on theme upgrades):
 - `assets/css/schemes/{cyber-night,cyber-night2,night,nightfall}.css` — your 4 custom
   color schemes (active: `cyber-night2`, set in `config/_default/params.toml`)
 - `assets/*.jpg|png` — your images (wall.jpg, wall7.png, IC-logo.png, featured…)
-- `layouts/shortcodes/audio.html` — used in `content/pvt/tmp.md`
+- `layouts/shortcodes/audio.html` — embeds audio in content
 - `layouts/shortcodes/luke.html` — currently unused anywhere; kept as a snippet
 - `static/` — favicons, PGP keys, audio files, Google verification file
 - `config/_default/` — all site configuration
