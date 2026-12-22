@@ -16,9 +16,9 @@ Site improvements to work through. This file is intentionally committed to the r
 
 ## This month
 
-- [ ] **Google Search Console** — add property for `incidentclarity.qzz.io`
+- [ ] **Google Search Console** — add property for `incidentclarity.dpdns.org`
       (the existing `google3347f7a8f2635142.html` verification file covers it),
-      then submit `https://incidentclarity.qzz.io/sitemap.xml` after the CI rebuild.
+      then submit `https://incidentclarity.dpdns.org/sitemap.xml` after the CI rebuild.
 - [ ] **Rework the 4 custom color schemes** against the new theme (Tailwind v4 era):
       cyber-night, cyber-night2, night, nightfall.
 - [ ] **Compress hero images** — `assets/wall7.png`, `assets/wall.jpg` (one-time pass;

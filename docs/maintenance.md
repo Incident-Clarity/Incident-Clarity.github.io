@@ -89,7 +89,7 @@ that the copyright notice travel with copies. `theme.toml` retains attribution.
   this Hugo version: 0.158.0/0.163.3` — the theme's declared max lags one Hugo
   release behind (0.164.0 released after v2.104.0). Builds fine; fixed upstream
   in the next theme release.
-- `baseURL` is `https://incidentclarity.qzz.io`; the workflow overrides it with
+- `baseURL` is `https://incidentclarity.dpdns.org`; the workflow overrides it with
   the Pages URL at build time anyway.
 - Excalidraw diagrams: export PNG/SVG and embed as normal images — no theme
   support needed (that's why mermaid was removed).

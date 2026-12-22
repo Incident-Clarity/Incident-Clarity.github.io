@@ -75,7 +75,7 @@ class TestSiteStructureAndUI(unittest.TestCase):
         self.assertIn("<item>", self.read("index.xml"))
 
     def test_sitemap_uses_custom_domain(self):
-        self.assertIn("incidentclarity.qzz.io", self.read("sitemap.xml"))
+        self.assertIn("incidentclarity.dpdns.org", self.read("sitemap.xml"))
 
 
 class TestAssetsAndTheme(unittest.TestCase):

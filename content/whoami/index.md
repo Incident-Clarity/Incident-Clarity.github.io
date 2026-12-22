@@ -33,7 +33,7 @@ This person is deeply engrossed in the realm of cybersecurity, technology & comp
 - **Editors** like vim, sublime, & Zed
 
 ✉️ **Contact Information**
-- My [PGP Key](https://incidentclarity.qzz.io/pgp/keys/aayan-publickey.asc). 
+- My [PGP Key](https://incidentclarity.dpdns.org/pgp/keys/aayan-publickey.asc).
 - aayan.ta@outlook[dot]com
 - Connect on [LinkedIn](https://www.linkedin.com/in/aayan-ta/).
 
