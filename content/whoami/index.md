@@ -23,7 +23,7 @@ title: $ whoami
 
 🛡️ ***Disclaimer: Opinions are my own and not the views of my employer.*** 
 
-This person is deeply engrossed in the realm of cybersecurity, technology & compliances. Currently constructing this website (since 2024) which hosts my InfoSec skills and the technology associated with it. Intended to enrich progressively over time (a long has passed, haha!).
+Incident Clarity started in 2024 as a place to share notes on cybersecurity, technology and compliance. The blog now runs on Tracepoint, a custom Hugo theme. Even the [backgrounds have a write-up](/blood-svg-generator/) :)
 
 🎓 **Qualifications, skills, etc, (Restricted)**
 - **Lead Auditor** for ISO/IEC 27001:2022, March 2024

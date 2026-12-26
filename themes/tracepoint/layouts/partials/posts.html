@@ -1,0 +1,8 @@
+{{ range . }}
+<a class="post" href="{{ .RelPermalink }}">
+  <time>{{ .Date.Format "02 Jan 2006" }}</time>
+  <div><h3>{{ .Title }}</h3>
+  {{ with .GetTerms "categories" }}<small>{{ range . }}<span class="tag">{{ .LinkTitle }}</span>{{ end }}</small>{{ end }}</div>
+  <span>↗</span>
+</a>
+{{ end }}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>{{ .Title | default (title .Section) }}</h1>{{ .Content }}
+{{ if eq .Kind "taxonomy" }}
+<div class="tags">{{ range .Pages.ByTitle }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} · {{ len .Pages }}</a>{{ end }}</div>
+{{ else }}
+{{ $pager := .Paginate .Pages }}
+{{ partial "posts.html" $pager.Pages }}
+<nav class="row">{{ with $pager.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}{{ with $pager.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</nav>
+{{ end }}
+{{ end }}

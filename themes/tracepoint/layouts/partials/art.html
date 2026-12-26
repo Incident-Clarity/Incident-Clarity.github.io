@@ -1,0 +1,4 @@
+{{ $name := site.Params.colorScheme }}
+{{ if eq $name "cyber-blood" }}{{ $name = "cyber-night2" }}{{ end }}
+{{ if not (fileExists (printf "static/art/%s.svg" $name)) }}{{ $name = "night" }}{{ end }}
+<img class="art" alt="" src="/art/{{ $name }}.svg" width="640" height="400">

@@ -1,0 +1,69 @@
+namespace tracepoint.backgrounds
+
+pub fn main()
+    needs { std.sys.Stdio }
+    fails { std.sys.IoError }
+{
+    for mode in 0..5 {
+        let color = if mode == 0 { "#80f4cf" } else if mode == 4 { "#ff415e" } else if mode == 2 { "#25e4ff" } else { "#ad8aff" }
+        let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' fill='none' stroke='$color'>\n"
+        for i in 1..=105 {
+            let x = i * 859 % 640
+            let y = i * i * 13 % 397
+            let r: u64 = if i % 11 == 0 { 2 } else { 1 }
+            svg.push("<circle cx='$x' cy='$y' r='$r' opacity='.32'/>\n")
+        }
+        if mode == 1 {
+            for i in 1..=52 {
+                let y = 54 + i * 5
+                let a = i * 9
+                svg.push("<path d='M0 $y Q180 $a 320 200 T640 $y' opacity='.65'/>\n")
+            }
+        }
+        if mode == 2 {
+            svg.push("<g transform='translate(335 200) rotate(-23)'>")
+            for i in 1..=28 {
+                let a = i * 13
+                let w = 36 + i * 2
+                svg.push("<ellipse rx='$w' ry='157' transform='rotate($a)' opacity='.38'/>\n")
+                let x = 80 + i * 47 % 107
+                svg.push("<g transform='rotate($a)'><path d='M$x 0 L64 82 0 122' opacity='.42'/><circle cx='$x' cy='0' r='3' fill='$color'/></g>")
+            }
+            svg.push("<ellipse rx='270' ry='59' opacity='.7'/><circle r='183' stroke-dasharray='1 7'/></g>")
+        }
+        if mode == 3 {
+            svg.push("<g stroke-linejoin='round' stroke-width='2'>")
+            for i in 1..=28 {
+                let y = 118 + i * 8
+                let peak = 32 + i * 9
+                let ridge = 178 + i * 4
+                let bend = 68 + i * 3
+                svg.push("<path d='M24 $y Q106 $ridge 191 $bend T351 $peak Q425 $ridge 487 $y T616 $ridge' opacity='.63'/>\n")
+            }
+            svg.push("</g><path d='M54 222h89l33-33h51l50-102h52l44 149h49l37-51h121' stroke-width='5' stroke='#cbb5ff'/>")
+            svg.push("<g fill='#19132f' stroke-width='5' stroke='#e1d0ff'><circle cx='143' cy='222' r='9'/><circle cx='277' cy='87' r='11'/><circle cx='373' cy='236' r='9'/><circle cx='459' cy='185' r='9'/></g>")
+            svg.push("<path d='M277 98V366M143 233v97M459 194v127' stroke-dasharray='4 8' stroke-width='2'/>")
+        }
+        if mode == 4 {
+            svg.push("<defs><linearGradient id='ink' x2='0' y2='1'><stop stop-color='#ff5948'/><stop offset='.64' stop-color='#ef1535'/><stop offset='1' stop-color='#960e25'/></linearGradient></defs>")
+            for i in 1..=12 {
+                let radius = 34 + i * 21
+                let height = 3 + i * 4
+                svg.push("<ellipse cx='320' cy='330' rx='$radius' ry='$height' opacity='.46' stroke-width='2'/>\n")
+            }
+            svg.push("<path fill='url(#ink)' stroke='#ff6051' stroke-width='3' d='M311 30Q320 14 329 30L431 202A128 128 0 1 1 209 202Z'/>")
+            svg.push("<path d='M226 242Q214 311 291 334' fill='none' stroke='#ff9283' stroke-linecap='round' stroke-width='9'/>")
+            svg.push("<path d='M96 249H263L290 213L320 278L351 172L376 249H544' stroke='#ffd2c9' stroke-width='5' stroke-linejoin='round'/>")
+            for i in 1..=60 {
+                let x = 54 + i * 79 % 140
+                let y = 62 + i * i * 31 % 209
+                let r = 1 + i * i % 5
+                let other = 640 - x
+                let h = 316 - y
+                svg.push("<g fill='#ef2840'><circle cx='$x' cy='$y' r='$r'/><circle cx='$other' cy='$h' r='$r'/></g>")
+            }
+        }
+        svg.push("</svg>\n")
+        std.sys.Stdio.write_out("$svg")?
+    }
+}

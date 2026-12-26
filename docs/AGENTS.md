@@ -1,5 +1,15 @@
 # Agent Guidelines for Incident-Clarity.github.io
 
+## Change management for major changes
+
+Major changes include theme replacements, site-wide redesigns, URL or content migrations, build or deployment changes, and changes to security or domain settings.
+
+1. Before implementation, create a numbered change ticket in `docs/CHG-NNN.md`. Record the goal, scope, exclusions, dependencies, risks, acceptance tests, release plan and rollback steps.
+2. Get Aayan’s explicit approval for the ticket and record the date and approved scope. Seek fresh approval for material scope changes. Follow any limits on delegation.
+3. Preserve existing work, implement in isolation, and record test results, preview evidence, review findings and unresolved risks. Test with the CI Hugo version.
+4. Obtain Aayan’s acceptance and explicit release authorization before pushing to `main`, merging into it or triggering the Pages workflow. These actions can publish the site. Keep unpublished drafts out of public repositories until approved.
+5. Verify the live domain, affected pages and assets after deployment. Record the outcome and close the ticket, or follow the approved rollback plan and document the failure.
+
 This document outlines the conventions and commands for agentic coding in this Hugo-based blog repository.
 
 ## 1. Build/Lint/Test Commands
@@ -11,16 +21,13 @@ This document outlines the conventions and commands for agentic coding in this H
 
 ## 2. Environment & Versions
 
-- **Hugo:** `0.164.0` extended, required both locally and in CI (`.github/workflows/hugo.yaml` → `HUGO_VERSION`). Keep the two in sync.
-- **Theme:** Blowfish `v2.104.0`, clean copy in `themes/blowfish/` (NOT a git submodule — there is no `.gitmodules`).
-- **Upgrade rule:** Hugo and Blowfish must be upgraded together (Blowfish ≥ v2.85 requires Hugo's new template system; current theme requires Hugo ≥ 0.158).
-- **Full maintenance/upgrade procedure:** `docs/maintenance.md`.
+- **Hugo:** `0.173.1` extended, required both locally and in CI (`.github/workflows/hugo.yaml` → `HUGO_VERSION`). Keep the two in sync.
+- **Theme:** Tracepoint in `themes/tracepoint/`. Test Hugo upgrades with the production flags and run `python3 tests/test_build.py -v`.
+- See [maintenance.md](maintenance.md) for Blood generation, palette selection and rollback.
 
-## 3. Repository Layout (what is custom vs theme)
+## 3. Repository layout
 
-- Site customization lives ONLY in: `config/_default/`, `assets/css/custom.css`, `assets/css/schemes/` (4 custom schemes: cyber-night, cyber-night2, night, nightfall), `layouts/shortcodes/` (audio, luke), `content/`, `static/`, `assets/` images.
-- Never copy theme files (CSS, schemes, data, layouts) to the site root — site-level files shadow theme files and silently break upgrades.
-- Never edit files inside `themes/blowfish/` — customizations belong in the site-level locations above.
+Edit active templates, typography and interactions in `themes/tracepoint/`. The five custom schemes live under `assets/css/schemes/`. Keep generated artwork in `static/art/` in sync with `tools/art/`. Preserve font and Blowfish licenses. Rebuild Tracepoint Mono from `Workbench/Tracepoint-Mono/` when updating the fonts. Keep the old Blowfish theme and legacy custom CSS intact for rollback.
 
 ## 4. Code Style Guidelines
 
@@ -35,7 +42,7 @@ This document outlines the conventions and commands for agentic coding in this H
     - Use Hugo's built-in functions and partials idiomatically.
 - **File Naming:** Use `kebab-case` for all content and template filenames (e.g., `my-new-article.md`).
 - **Error Handling:** For any custom scripts or theme modifications, implement robust error handling.
-- **Imports/Types/Formatting:** Follow the established patterns within the `blowfish` theme's CSS/JS files if making modifications.
+- **Imports/Types/Formatting:** Follow the established patterns within the `tracepoint` theme's CSS/JS files if making modifications.
 
 ## 5. Cursor/Copilot Rules
 

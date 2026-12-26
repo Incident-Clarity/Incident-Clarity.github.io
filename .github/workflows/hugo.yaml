@@ -31,7 +31,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.164.0 # Must match the local Hugo version and the theme's supported range
+      HUGO_VERSION: 0.173.1 # Must match the local Hugo version and the theme's supported range
     steps:
       - name: Install Hugo CLI
         run: |

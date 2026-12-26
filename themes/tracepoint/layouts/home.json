@@ -1,0 +1,5 @@
+{{- $items := slice -}}
+{{- range site.RegularPages -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "text" .Plain "tags" .Params.tags) -}}
+{{- end -}}
+{{- $items | jsonify -}}

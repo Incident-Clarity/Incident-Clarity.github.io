@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="title">
+  {{ partial "art.html" . }}
+  <div class="eyebrow">{{ .Section | default site.Title }}</div>
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Section "posts" }}
+  <small>{{ .Date.Format "2 January 2006" }} · {{ .ReadingTime }} min read · {{ .WordCount }} words · {{ .Params.author | default "Aayan" }}</small>
+  <div class="tags">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+  {{ end }}
+</section>
+<div class="reading">
+  {{ if and (ne .Params.showTableOfContents false) (in .TableOfContents "<li>") }}
+  <aside><details open><summary>On this page</summary>{{ .TableOfContents }}</details></aside>
+  {{ end }}
+  <article>{{ .Content }}
+    {{ if and (eq .Section "posts") (ne .Params.showPagination false) }}
+    <nav class="row">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</nav>
+    {{ end }}
+  </article>
+</div>
+{{ end }}

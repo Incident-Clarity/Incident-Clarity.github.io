@@ -1,0 +1,54 @@
+{{ define "main" }}
+<section class="masthead">
+  <svg class="signal" viewBox="0 0 1120 220" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
+    <defs>
+      <linearGradient id="fade"><stop stop-color="currentColor" stop-opacity=".8"/><stop offset=".5" stop-color="currentColor" stop-opacity=".12"/><stop offset="1" stop-color="currentColor" stop-opacity=".64"/></linearGradient>
+    </defs>
+    <g stroke="url(#fade)" stroke-width="1.3">
+      <path d="M5 114H86L128 72H194L228 106H261 M86 114L137 165H226L251 190H832L877 145H944"/>
+      <path d="M14 146H54L86 114V63L114 35H170 M137 165V119L153 103H200"/>
+      <path stroke-dasharray="3 7" d="M33 178H85L110 203H870L917 156H967 M41 41H63L86 64"/>
+    </g>
+    <g stroke-opacity=".45">
+      <circle cx="86" cy="114" r="42" stroke-dasharray="2 5"/>
+      <circle cx="86" cy="114" r="29"/>
+      <circle cx="86" cy="114" r="17"/>
+      <path d="M25 114H147M86 54V174" stroke-dasharray="2 4"/>
+    </g>
+    <g fill="currentColor" stroke="none">
+      <circle cx="86" cy="114" r="5"/><circle cx="128" cy="72" r="3"/><circle cx="194" cy="72" r="4"/>
+      <circle cx="137" cy="165" r="3"/><circle cx="226" cy="165" r="4"/><circle cx="200" cy="103" r="3"/>
+      <circle cx="170" cy="35" r="3"/><circle cx="54" cy="146" r="2"/><circle cx="832" cy="190" r="3"/>
+    </g>
+  </svg>
+  {{ partial "art.html" . }}
+  <h1>{{ site.Title }}</h1>
+  <p>Information Security Blog by Aayan 💜</p>
+</section>
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $pager := .Paginate $posts site.Params.homepage.showRecentItems }}
+<div class="row recent"><h2>Recent</h2><a href="/posts/">All posts →</a></div>
+<div class="cards">
+  {{ range $pager.Pages }}
+    <a class="card" href="{{ .RelPermalink }}">
+      <div class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        <span>· {{ .ReadingTime }} min read</span>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <h3>{{ .Title }}</h3>
+      {{ if ne .Params.showSummary false }}
+        <p>{{ .Summary | plainify | default (.Plain | truncate 135) }}</p>
+      {{ else }}
+        {{ with .Fragments.Headings }}
+          {{ with (index . 0).Headings }}
+            <p>{{ range first 2 ((index . 0).Headings | default .) }}{{ .Title | plainify }}<br>{{ end }}</p>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      <div class="topics">{{ range first 3 (.GetTerms "categories") }}<span>{{ .LinkTitle }}</span>{{ end }}</div>
+    </a>
+  {{ end }}
+</div>
+<nav class="row">{{ with $pager.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}{{ with $pager.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</nav>
+{{ end }}

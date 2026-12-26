@@ -2,12 +2,12 @@
 # These options control how the theme functions and allow you to
 # customise the display of your website.
 #
-# Refer to the theme docs for more details about each of these parameters.
-# https://blowfish.page/docs/configuration/#theme-parameters
+# See docs/maintenance.md for active Tracepoint settings.
+# Legacy Blowfish settings are retained for rollback.
 
-colorScheme = "cyber-night2" 
-# Valid values: "blowfish (default), avocado, fire, ocean, forest, princess, neon, bloody, terminal, marvel, noir, autumn, congo, and slate"
-# Custom color scheme: night, nightfall, cyber-night, cyber-night2
+colorScheme = "cyber-blood"
+# Valid values: "blowfish, avocado, fire, ocean, forest, princess, neon, bloody, terminal, marvel, noir, autumn, congo, and slate"
+# Custom color scheme: night, nightfall, cyber-night, cyber-night2, cyber-blood (default)
 
 defaultAppearance = "dark" # valid options: light or dark
 autoSwitchAppearance = true

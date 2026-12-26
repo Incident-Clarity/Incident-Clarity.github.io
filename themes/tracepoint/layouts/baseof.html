@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB" data-mode="{{ if eq site.Params.colorScheme "cyber-blood" }}blood{{ else }}{{ site.Params.defaultAppearance }}{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title | default (title .Section) }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default (.Summary | plainify | truncate 155) }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon-32x32.png">
+  <link rel="alternate" type="application/rss+xml" href="{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ else }}/index.xml{{ end }}">
+  {{ $scheme := site.Params.colorScheme }}
+  {{ if eq $scheme "cyber-blood" }}{{ $scheme = "cyber-night2" }}{{ end }}
+  {{ $palette := resources.Get (printf "css/schemes/%s.css" $scheme) }}
+  {{/* Older palettes include global typography after the variables. */}}
+  {{ $vars := resources.FromString (printf "vars-%s.css" $scheme) (printf "%s}" (index (split $palette.Content "}") 0)) }}
+  {{ $blood := resources.Get "css/schemes/cyber-blood.css" }}
+  {{ $override := resources.FromString "blood-mode.css" (replace $blood.Content ":root" ":root[data-mode=blood]") }}
+  {{ $css := slice $vars $override (resources.Get "css/fonts.css") (resources.Get "css/tracepoint.css") | resources.Concat "css/main.bundle.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script>try {
+    const saved = localStorage.mode
+    if (['dark', 'light', 'blood'].includes(saved)) document.documentElement.dataset.mode = saved
+  } catch {}</script>
+  <script defer src="/tracepoint.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+  <a class="brand" href="/"><span aria-hidden="true">💜</span> Incident Clarity</a>
+  {{ range site.Menus.main }}
+    {{ if .HasChildren }}
+      <details class="menu"><summary>{{ .Name }}</summary><div>
+        {{ range .Children }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+      </div></details>
+    {{ else if eq .Identifier "twitter" }}
+      <a class="social" href="{{ .URL }}" aria-label="Aayan on X">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 2h6.3l5.2 7.1L19.8 2H22l-7.5 8.5L22.8 22h-6.3l-5.8-8-7.1 8H1.4l8.3-9.4L2 2Zm3.1 1.6 12.2 16.8h2.4L7.5 3.6Z"/></svg>
+      </a>
+    {{ else if ne .PageRef "/" }}
+      <a href="{{ .URL }}">{{ .Name | default "X" }}</a>
+    {{ end }}
+  {{ end }}
+  <button id="search" aria-label="Search" title="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+  <button id="mode" aria-label="Change theme">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+      <path class="drop" d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13Z M9 15a3 3 0 0 0 3 3"/>
+      <path class="moon" d="M21 14a9.3 9.3 0 0 1-11-11 9.3 9.3 0 1 0 11 11Z"/>
+    </svg>
+  </button>
+</nav></header>
+<main class="wrap" id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="wrap">
+  <span>{{ replace site.Params.copyright "{ year }" now.Year | markdownify }}</span>
+  {{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+  <a href="/index.xml">RSS</a>
+  <a href="/licenses/">Licenses &amp; credits</a>
+  <a href="#" aria-label="Back to top">↑</a>
+</footer>
+<dialog aria-label="Search articles">
+  <form role="search">
+    <input type="search" placeholder="Search articles…" aria-label="Search articles" enterkeyhint="go" autofocus>
+    <button type="button" id="close-search">Close</button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+  <button type="button" id="retry-search" hidden>Retry</button>
+</dialog>
+</body></html>
